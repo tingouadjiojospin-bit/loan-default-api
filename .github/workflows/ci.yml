@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Train the model
+        run: python -m training.train
+      - name: Run the tests
+        run: pytest -v
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t loan-default-api .
+      - name: Start the container and call the API
+        run: |
+          docker run -d -p 8000:8000 --name api loan-default-api
+          for i in $(seq 1 20); do curl -sf http://localhost:8000/health && break; sleep 2; done
+          curl -sf -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"age": 35, "ed": 2, "employ": 8, "address": 6, "income": 45, "debtinc": 12.5, "creddebt": 1.8, "othdebt": 3.8}'
