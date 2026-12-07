@@ -7,6 +7,13 @@ The machine learning model (scikit-learn) is served with **FastAPI**, packaged w
 
 **Tools:** Python, FastAPI, Pydantic, scikit-learn, Docker, pytest, GitHub Actions
 
+## Try it online
+
+**Live API:** https://loan-default-api-zo62.onrender.com/docs
+
+Open the link, choose **POST /predict**, click **Try it out**, change the customer values and click **Execute**.
+It is hosted on Render's free plan, so the first request after a period without traffic can take about a minute while the server wakes up.
+
 ## Quick start
 
 With Docker:
