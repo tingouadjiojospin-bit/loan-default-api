@@ -119,4 +119,4 @@ pytest -v
 
 ## Author
 
-**Jospin Ngouadjio** - [GitHub](https://github.com/tingouadjiojospin-bit)
+**Jospin Ngouadjio** - [GitHub](https://github.com/tingouadjiojospin-bit) · [LinkedIn](https://www.linkedin.com/in/jospin-ngouadjio-06255618a)
